@@ -27,18 +27,11 @@ export const formatDate = (
   input: string,
   locale?: Intl.LocalesArgument | null,
 ) => {
-  if (typeof Temporal == "undefined") {
-    return new Date(input).toLocaleDateString(locale ?? undefined, {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-    });
-  } else {
-    return Temporal.ZonedDateTime.from(input).toLocaleString(
-      locale ?? undefined,
-      { day: "2-digit", month: "2-digit", year: "numeric", timeStyle: "short" },
-    );
-  }
+  return new Date(input).toLocaleDateString(locale ?? undefined, {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
 };
 
 export const normalizeURLPath = (path?: string) => {
